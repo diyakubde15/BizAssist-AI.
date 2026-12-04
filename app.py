@@ -311,6 +311,7 @@ elif page == "AI Chatbot":
 
 
 
+
 elif page == "Lead Capture":
 
     st.title("📝 Customer Inquiry Form")
@@ -371,24 +372,15 @@ elif page == "Lead Capture":
         else:
 
             try:
-                # Save inquiry immediately
+                # Save inquiry to database
                 add_lead(
-                    name,
-                    email,
-                    phone,
+                    name.strip(),
+                    email.strip(),
+                    phone.strip(),
                     service,
                     budget,
-                    description
+                    description.strip()
                 )
-
-                # Store details for optional AI follow-up
-                st.session_state.followup_data = {
-                    "name": name.strip(),
-                    "service": service,
-                    "description": description
-                }
-
-                st.session_state.pop("followup_message", None)
 
                 st.success(
                     "Your inquiry has been submitted successfully!"
@@ -399,42 +391,28 @@ elif page == "Lead Capture":
                     "using your registered email address."
                 )
 
+                # Automatically generate AI follow-up
+                st.divider()
+                st.subheader("Your Personalized Response")
+
+                with st.spinner(
+                    "BizAssist AI is preparing your personalized response..."
+                ):
+
+                    followup = generate_followup(
+                        name.strip(),
+                        service,
+                        description.strip()
+                    )
+
+                st.success("Your personalized response is ready!")
+                st.write(followup)
+
             except Exception:
                 st.error(
-                    "We could not save your inquiry. "
-                    "Please try again."
+                    "We could not process your inquiry. "
+                    "Please check the application and try again."
                 )
-
-    # Generate follow-up separately, after saving the inquiry
-    followup_data = st.session_state.get("followup_data")
-
-    if followup_data:
-
-        st.divider()
-        st.subheader("Your Personalized Response")
-
-        st.write(
-            "You can generate a personalized response from "
-            "DigitalGrow using your submitted details."
-        )
-
-        if st.button("Generate My Personalized Response"):
-
-            with st.spinner("Generating your response..."):
-
-                followup = generate_followup(
-                    followup_data["name"],
-                    followup_data["service"],
-                    followup_data["description"]
-                )
-
-                st.session_state.followup_message = followup
-
-        if st.session_state.get("followup_message"):
-
-            st.success("Your personalized response is ready!")
-
-            st.write(st.session_state.followup_message)
 
 # --------------------------------------------------
 # FIND ENQUIRY
