@@ -159,3 +159,25 @@ Sensitive configuration values are stored in Streamlit Secrets for the deployed 
 BizAssist AI demonstrates how Artificial Intelligence, Large Language Models, database management and automation workflows can be combined to create a business assistant.
 
 The application simplifies customer inquiry collection, AI-powered interaction, follow-up generation and lead management through a single web-based platform.
+
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Application]
+
+    B --> C[AI Chatbot]
+    B --> D[Lead Capture Form]
+    B --> E[Inquiry Lookup]
+    B --> F[Admin Dashboard]
+
+    C --> G[Gemini API]
+    G --> C
+
+    D --> H[AI Follow-up Generation]
+    H --> I[Gemini API]
+    D --> J[SQLite Database]
+
+    E --> J
+    F --> J
+    F --> K[Manage Inquiry Status]
